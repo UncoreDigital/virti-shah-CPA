@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Send, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
 import { site } from "@/lib/site";
 
@@ -23,6 +23,7 @@ export default function ContactForm() {
   const [form, setForm] = useState(EMPTY);
   // Honeypot, kept off-screen; only bots fill it.
   const [company_website, setCompanyWebsite] = useState("");
+  const submittingRef = useRef(false);
 
   const handleChange = (
     e: React.ChangeEvent<
@@ -32,6 +33,11 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current) {
+      return;
+    }
+
+    submittingRef.current = true;
     setStatus("sending");
     setErrorMsg("");
 
@@ -46,15 +52,19 @@ export default function ContactForm() {
       if (!res.ok) {
         setErrorMsg(data.error || "Something went wrong. Please try again.");
         setStatus("error");
+        submittingRef.current = false;
         return;
       }
       setStatus("success");
       setForm(EMPTY);
+      setCompanyWebsite("");
+      submittingRef.current = false;
     } catch {
       setErrorMsg(
         "Network error, please check your connection and try again."
       );
       setStatus("error");
+      submittingRef.current = false;
     }
   };
 

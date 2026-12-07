@@ -46,6 +46,7 @@ export const navItems: NavItem[] = [
   },
   { name: "How We Work", href: "/how-we-work" },
   { name: "Why VSCPA", href: "/why-vscpa" },
+  { name: "Blog", href: "/blog" },
   {
     name: "Firm",
     href: "/about",

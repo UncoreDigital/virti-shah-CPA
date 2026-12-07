@@ -14,6 +14,7 @@ const serviceLinks = [
 const firmLinks = [
   { name: "How We Work", href: "/how-we-work" },
   { name: "Why VSCPA", href: "/why-vscpa" },
+  { name: "Blog", href: "/blog" },
   { name: "Security & Technology", href: "/security" },
   { name: "Contact", href: "/contact" },
 ];

@@ -149,6 +149,47 @@
   .btn-outline-gold:hover {
     @apply bg-accent text-primary;
   }
+  /* Scoped rich-text styling for TipTap blog editor and admin preview. */
+  .blog-prose {
+    @apply font-inter text-foreground text-base leading-relaxed;
+  }
+  .blog-prose > * + * {
+    @apply mt-4;
+  }
+  .blog-prose h1 {
+    @apply font-playfair text-3xl sm:text-4xl font-bold text-primary leading-tight mt-6 mb-3;
+  }
+  .blog-prose h2 {
+    @apply font-playfair text-2xl sm:text-3xl font-bold text-primary leading-snug mt-6 mb-2.5;
+  }
+  .blog-prose h3 {
+    @apply font-playfair text-xl sm:text-2xl font-semibold text-primary leading-snug mt-5 mb-2;
+  }
+  .blog-prose p {
+    @apply text-slate leading-relaxed;
+  }
+  .blog-prose ul {
+    @apply list-disc pl-6 space-y-1.5 text-slate;
+  }
+  .blog-prose ol {
+    @apply list-decimal pl-6 space-y-1.5 text-slate;
+  }
+  .blog-prose blockquote {
+    @apply border-l-4 border-gold bg-muted/60 rounded-r-lg px-4 py-3 italic text-primary;
+  }
+  .blog-prose a {
+    @apply text-primary underline decoration-gold underline-offset-2 hover:text-gold transition-colors;
+  }
+  .blog-prose hr {
+    @apply my-6 border-border;
+  }
+  .blog-prose img {
+    @apply max-w-full h-auto rounded-xl border border-border my-5;
+  }
+  .blog-prose p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    @apply text-muted-foreground float-left h-0 pointer-events-none;
+  }
 }
 
 @layer utilities {
